@@ -49,8 +49,6 @@ cp /usr/lib64/mysql/libmysqlclient.so.18.0.0 /path_to/venv/lib/python3.8/site-pa
 # SAMのインストール（公式だとbrewを使えと言われるがうまく動かなかったので、pipで入れる）
 pip install pip install aws-sam-cli 
 
-# Pythonの実装側のDBアクセス先を 172.17.0.1 へ変える ※繋げなかったらifconfigして当たりを見つける
-
 # MySQL起動準備（Dockerで起動するのでDocker入れる）
 sudo yum install -y docker
 sudo systemctl start docker
@@ -60,6 +58,8 @@ sudo usermod -a -G docker ec2-user
 # MySQL起動
 docker run -it -d -e MYSQL_ROOT_PASSWORD=password mysql:5.7
 mysql -u root -ppassword -h 127.0.0.1 # 必要なデータを入れる（ゼロ発進の場合、create databaseから）
+
+# Pythonの実装側のDBアクセス先を 172.17.0.1 へ変える ※繋げなかったらifconfigして当たりを見つける
 
 # SAMのローカル起動（表示されるURLに対して、VSCodeを起動しているPCからでもアクセスできる）
 sam local start-api -p 8080
