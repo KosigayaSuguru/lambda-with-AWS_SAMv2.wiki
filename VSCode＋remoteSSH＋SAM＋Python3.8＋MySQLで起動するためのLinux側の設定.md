@@ -1,3 +1,8 @@
+## 概要
+
+AmazonLinux2のEC2に対して、VSCodeでRemote-SSHし、EC2上でSAMを起動（local start-api）する。
+※MySQL接続もする。
+
 ## リモート先
 
 EC2（必ずAmazonLinux2を選ぶこと）
@@ -45,6 +50,12 @@ cp /usr/lib64/mysql/libmysqlclient.so.18.0.0 /path_to/venv/lib/python3.8/site-pa
 pip install pip install aws-sam-cli 
 
 # Pythonの実装側のDBアクセス先を 172.17.0.1 へ変える ※繋げなかったらifconfigして当たりを見つける
+
+# MySQL設定（Dockerで起動する）
+sudo yum install -y docker
+sudo systemctl start docker
+sudo service docker start
+sudo usermod -a -G docker ec2-user
 
 # SAMのローカル起動（表示されるURLに対して、VSCodeを起動しているPCからでもアクセスできる）
 sam local start-api -p 8080
