@@ -44,7 +44,7 @@ cp /usr/lib64/mysql/libmysqlclient.so.18.0.0 /path_to/venv/lib/python3.8/site-pa
 # SAMのインストール（公式だとbrewを使えと言われるがうまく動かなかったので、pipで入れる）
 pip install pip install aws-sam-cli 
 
-# DBのアクセス先を 172.17.0.1 へ変える ※繋げなかったらifconfigして当たりを見つける
+# Pythonの実装側のDBアクセス先を 172.17.0.1 へ変える ※繋げなかったらifconfigして当たりを見つける
 
 # SAMのローカル起動（表示されるURLに対して、VSCodeを起動しているPCからでもアクセスできる）
 sam local start-api -p 8080
