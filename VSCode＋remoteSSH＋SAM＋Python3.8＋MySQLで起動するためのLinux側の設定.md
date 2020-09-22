@@ -33,9 +33,13 @@ VSCodeがEC2に接続される。
 ```bash
 # ライブラリ群
 sudo yum update -y
-amazon-linux-extras python3.8
+sudo amazon-linux-extras install -y python3.8 
 sudo yum install -y python3.8-devel
 sudo yum install -y gcc mysql-libs mysql-devel
+
+# git入れてソースDLする
+sudo yum install -y git
+git clone https://github.com/KosigayaSuguru/lambda-with-AWS_SAMv2.git
 
 # venv
 python3.8 -m venv venv
