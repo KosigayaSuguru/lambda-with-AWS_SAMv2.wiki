@@ -40,7 +40,11 @@ sudo yum install -y gcc mysql-libs mysql-devel
 # git入れてソースDLする
 sudo yum install -y git
 git clone https://github.com/KosigayaSuguru/lambda-with-AWS_SAMv2.git
+```
 
+一旦、ここでVSCodeで `メニュー > ファイル > フォルダーを開く > /home/ec2-user/lambda-with-AWS_SAMv2` で開き直す。
+
+```bsah
 # venv
 python3.8 -m venv venv
 
