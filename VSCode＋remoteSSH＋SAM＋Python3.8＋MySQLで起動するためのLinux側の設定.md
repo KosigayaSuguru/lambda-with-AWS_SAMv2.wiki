@@ -42,7 +42,7 @@ python3.8 -m venv venv
 pip install -r requirements.txt
 pip install -r requirements_dev.txt
 
-# libmysqlclient.so.18をSAMを起動した時（SAMのコンテナ内で）、ライブラリパス（LD_LIBRARY_PATH）が通る位置へコピーする
+# libmysqlclient.so.18をSAMを起動した時（SAMのコンテナ内で）、LD_LIBRARY_PATHが通る位置へコピーする
 mkdir /path_to/venv/lib/python3.8/site-packages/lib
 cp /usr/lib64/mysql/libmysqlclient.so.18.0.0 /path_to/venv/lib/python3.8/site-packages/lib/libmysqlclient.so.18
 
