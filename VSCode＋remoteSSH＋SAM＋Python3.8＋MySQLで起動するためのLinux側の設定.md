@@ -31,6 +31,8 @@ VSCodeがEC2に接続される。
 ## リモート内での作業
 
 ```bash
+# カレントは /home/ec2-user
+
 # ライブラリ群
 sudo yum update -y
 sudo amazon-linux-extras install -y python3.8 
@@ -45,6 +47,8 @@ git clone https://github.com/KosigayaSuguru/lambda-with-AWS_SAMv2.git
 一旦、ここでVSCodeで `メニュー > ファイル > フォルダーを開く > /home/ec2-user/lambda-with-AWS_SAMv2` で開き直す。
 
 ```bsah
+# カレントは /home/ec2-user/lambda-with-AWS_SAMv2
+
 # venv
 python3.8 -m venv venv
 
