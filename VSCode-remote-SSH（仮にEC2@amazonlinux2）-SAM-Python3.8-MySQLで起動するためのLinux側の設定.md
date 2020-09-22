@@ -1,0 +1,47 @@
+## リモート先
+
+EC2（必ずAmazonLinux2を選ぶこと）
+
+## VSCode
+
+拡張機能として、`Remote-SSH` を入れる。
+
+`~/.ssh/config` を作成し下記を追加する。
+
+```
+Host AmazonLinux2
+    HostName EC2のIPアドレス
+    User ec2-user
+    IdentityFile "~/.ssh/aws_keypair.pem"
+    Port 22
+    TCPKeepAlive yes
+```
+
+`Ctrl+Shfit+P` で `Remote-SSH: Connecto to Host...` > ↑で追加した設定を選択する。
+
+VSCodeがEC2に接続される。
+
+## リモート内での作業
+
+```bash
+# ライブラリ群
+sudo yum update -y
+amazon-linux-extras python3.8
+sudo yum install -y python3.8-devel
+sudo yum install -y gcc mysql-libs mysql-devel
+
+# venv
+python3.8 -m venv venv
+
+# Pythonで使用するライブラリのインストール
+pip install -r requirements.txt
+pip install -r requirements_dev.txt
+
+# SAMのインストール（公式だとbrewを使えと言われるがうまく動かなかったので、pipで入れる）
+pip install pip install aws-sam-cli 
+
+# DBのアクセス先を 172.17.0.1 へ変える ※繋げなかったらifconfigして当たりを見つける
+
+# SAMのローカル起動（表示されるURLに対して、VSCodeを起動しているPCからでもアクセスできる）
+sam local start-api -p 8080
+```
