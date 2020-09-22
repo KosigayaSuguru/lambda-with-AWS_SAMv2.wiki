@@ -26,6 +26,8 @@ Host AmazonLinux2
 
 VSCodeがEC2に接続される。
 
+サイドのエクスプローラーから、フォルダを開くでとりあえず`/home/ec2-user`で良い。
+
 ## リモート内での作業
 
 ```bash
