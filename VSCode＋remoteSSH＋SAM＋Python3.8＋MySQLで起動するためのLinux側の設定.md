@@ -114,9 +114,13 @@ mysql -u root -ppassword -h 127.0.0.1 # 必要なデータを入れる（ゼロ�
 sam local start-api -p 8080
 
 # 表示されるURLにローカルPC（VSCodeを起動しているPC）からアクセスする
+# この時、VSCode内に表示されるリンクを押すとSSHポートフォワードの設定が自動でされるっぽい
+# なので、↓をVSCodeに表示されるリンクを押すより先にブラウザでアクセスすると失敗する
 # http://127.0.0.1:8080/hello1
 # http://127.0.0.1:8080/db_dataset
 # ※
 # ・ブラウザでアクセスして、hello world が帰ってくれば成功
 # ・db_datasetの方はコンソールにDBアクセスした値が出ていればDBアクセスも成功
+# ・VSCodeのポートフォワードに頼りたくない時は手動で設定する
+# 　$ ssh -i "aws_keypair2.pem" <EC2-public-ip> -L 8888:localhost:8080 # localhostはEC2の中から見た自分自身のこと
 ```
