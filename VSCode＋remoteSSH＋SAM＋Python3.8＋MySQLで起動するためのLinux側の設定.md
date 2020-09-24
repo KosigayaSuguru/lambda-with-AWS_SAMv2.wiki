@@ -87,10 +87,12 @@ pip install pip install aws-sam-cli
 # MySQL起動準備（Dockerで起動するのでDocker入れる）
 sudo yum install -y docker
 # rootにならなくてもdockerを使えるようにする
+sudo chown root:docker /usr/bin/docker
 sudo usermod -a -G docker ec2-user
-sudo chmod 777 /usr/bin/docker
 sudo systemctl start docker
+
 # ここまでやってrootじゃないとDockerが動かないようだったら最後の手段
+sudo chmod 777 /usr/bin/docker
 sudo chmod 777 /var/run/docker.sock 
 
 # MySQL起動
