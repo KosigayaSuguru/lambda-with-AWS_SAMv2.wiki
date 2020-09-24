@@ -122,7 +122,7 @@ sam local start-api -p 8080
 # ・ブラウザでアクセスして、hello world が帰ってくれば成功
 # ・db_datasetの方はコンソールにDBアクセスした値が出ていればDBアクセスも成功
 
-# VSCodeのポートフォワードに頼りたくない時は手動で設定する
+# VSCodeのポートフォワードに頼りたくない時は手動↓で設定する（ローカルPCから↓を実行）
 # ssh -i "aws_keypair.pem" <EC2-public-ip> -L 8888:localhost:8080 # localhostはEC2の中から見た自分自身のこと
 # この場合、ブラウザからは http://127.0.0.1:8888/hello1
 ```
