@@ -95,6 +95,10 @@ sudo systemctl start docker
 sudo chmod 777 /usr/bin/docker
 sudo chmod 777 /var/run/docker.sock 
 
+# docker-composeのinstall
+sudo curl -L "https://github.com/docker/compose/releases/download/1.27.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+sudo chmod +x /usr/local/bin/docker-compose
+
 # MySQL起動
 docker run -it -d -p 3306:3306 -e MYSQL_ROOT_PASSWORD=password mysql:5.7
 sudo yum install -y mysql # mysqlクライアントを入れる
